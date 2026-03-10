@@ -1,0 +1,98 @@
+<sly data-sly-use.clientlib="/libs/granite/sightly/templates/clientlib.html"
+     data-sly-call="${clientlib.all @ categories='component.auditor'}"/>
+
+<div class="auditor-app">
+    <h1>AEM Component Auditor</h1>
+    <p>Analyze component usage across /apps and /content, and manage deprecations.</p>
+
+    <div class="tabs">
+        <button class="tab-link active" onclick="openTab('registry')">Registry</button>
+        <button class="tab-link" onclick="openTab('heatmap')">Usage Heatmap</button>
+        <button class="tab-link" onclick="openTab('zerousage')">Zero Usage</button>
+        <button class="tab-link" onclick="openTab('deprecation')">Deprecation Manager</button>
+        <button class="tab-link export-btn" onclick="exportCsv()">Export CSV ↓</button>
+    </div>
+
+    <!-- Registry Tab -->
+    <div id="registry" class="tab-content active" style="display:block;">
+        <table id="registry-table" class="auditor-table">
+            <thead>
+                <tr>
+                    <th>Resource Type</th>
+                    <th>Group</th>
+                    <th>Title</th>
+                    <th>Usage Count</th>
+                    <th>Deprecated</th>
+                    <th>Last Modified</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Usage Heatmap Tab -->
+    <div id="heatmap" class="tab-content" style="display:none;">
+        <table id="heatmap-table" class="auditor-table">
+            <thead>
+                <tr>
+                    <th>Resource Type</th>
+                    <th>Usage Count</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Zero Usage Tab -->
+    <div id="zerousage" class="tab-content" style="display:none;">
+        <div class="actions">
+            <button onclick="bulkDeprecateZero()">Mark All Deprecated</button>
+        </div>
+        <table id="zero-table" class="auditor-table">
+            <thead>
+                <tr>
+                    <th>Resource Type</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Deprecation Manager Tab -->
+    <div id="deprecation" class="tab-content" style="display:none;">
+        <div class="actions">
+            <input type="text" id="dep-rt" placeholder="Resource Type (e.g. myapp/components/text)">
+            <input type="text" id="dep-reason" placeholder="Reason (e.g. Replaced by v2)">
+            <button onclick="manualDeprecate()">Mark Deprecated</button>
+        </div>
+        <table id="deprecation-table" class="auditor-table">
+            <thead>
+                <tr>
+                    <th>Resource Type</th>
+                    <th>Reason</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <!-- Modal for Usage Details -->
+    <div id="usage-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modal-title">Usage Details</h2>
+            <table id="usage-detail-table" class="auditor-table">
+                <thead>
+                    <tr>
+                        <th>Page Path</th>
+                        <th>Component Path</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+</div>

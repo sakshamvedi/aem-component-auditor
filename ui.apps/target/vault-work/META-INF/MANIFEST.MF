@@ -1,0 +1,13 @@
+Manifest-Version: 1.0
+Created-By: Apache Jackrabbit FileVault - Package Maven Plugin 1.1.4
+Build-Jdk-Spec: 23
+Implementation-Title: AEM Component Auditor - UI apps
+Implementation-Version: 1.0.0-SNAPSHOT
+Content-Package-Type: mixed
+Content-Package-Id: componentauditor:aem-component-auditor.ui.apps:1.0.0
+ -SNAPSHOT
+Content-Package-Description: UI apps package for AEM Component Auditor
+Content-Package-Roots: /apps/component-auditor,/apps/cq/core/content/nav
+ /tools/general/component-auditor,/tools/component-auditor,/var/componen
+ t-auditor
+

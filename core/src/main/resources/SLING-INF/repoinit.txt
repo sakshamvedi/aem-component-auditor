@@ -1,0 +1,6 @@
+create service user component-auditor-service
+set ACL for component-auditor-service
+  allow jcr:read on /apps
+  allow jcr:read on /content
+  allow jcr:read,jcr:write,jcr:modifyProperties on /var/component-auditor
+end

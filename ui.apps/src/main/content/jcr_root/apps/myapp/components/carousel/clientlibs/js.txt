@@ -1,0 +1,4 @@
+#base=js
+jquery-1.9.1.min.js
+slick.min.js
+bootstrap.bundle.min.js

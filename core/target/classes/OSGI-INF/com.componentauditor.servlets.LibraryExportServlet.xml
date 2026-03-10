@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.componentauditor.servlets.LibraryExportServlet">
+  <property name="sling.servlet.methods" type="String" value="GET"/>
+  <property name="sling.servlet.paths" type="String" value="/bin/component-auditor/library-export"/>
+  <service>
+    <provide interface="javax.servlet.Servlet"/>
+  </service>
+  <reference name="libraryRegistryService" interface="com.componentauditor.services.LibraryRegistryService" field="libraryRegistryService"/>
+  <implementation class="com.componentauditor.servlets.LibraryExportServlet"/>
+</scr:component>

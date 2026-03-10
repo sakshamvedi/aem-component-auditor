@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.componentauditor.services.LibraryAuditScheduler">
+  <property name="scheduler.expression" type="String" value="0 0 2 * * ?"/>
+  <property name="scheduler.concurrent" type="String" value="false"/>
+  <service>
+    <provide interface="java.lang.Runnable"/>
+  </service>
+  <reference name="libraryRegistryService" interface="com.componentauditor.services.LibraryRegistryService" field="libraryRegistryService"/>
+  <implementation class="com.componentauditor.services.LibraryAuditScheduler"/>
+</scr:component>

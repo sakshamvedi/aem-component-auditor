@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.componentauditor.servlets.ComponentRegistryServlet">
+  <property name="sling.servlet.paths" type="String" value="/bin/component-auditor/registry"/>
+  <property name="sling.servlet.methods" type="String" value="GET"/>
+  <service>
+    <provide interface="javax.servlet.Servlet"/>
+  </service>
+  <reference name="deprecationService" interface="com.componentauditor.services.DeprecationService" field="deprecationService"/>
+  <reference name="registryService" interface="com.componentauditor.services.ComponentRegistryService" field="registryService"/>
+  <reference name="usageService" interface="com.componentauditor.services.ComponentUsageService" field="usageService"/>
+  <implementation class="com.componentauditor.servlets.ComponentRegistryServlet"/>
+</scr:component>

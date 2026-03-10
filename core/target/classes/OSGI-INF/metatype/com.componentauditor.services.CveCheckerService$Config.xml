@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metatype:MetaData xmlns:metatype="http://www.osgi.org/xmlns/metatype/v1.2.0" localization="OSGI-INF/l10n/com.componentauditor.services.CveCheckerService$Config">
+  <OCD id="com.componentauditor.services.CveCheckerService$Config" name="Component Auditor - CVE Checker Service Configuration" description="">
+    <AD id="enableNvd" type="Boolean" name="Enable NVD" description="Call NVD API for CVE checks" default="true"/>
+    <AD id="enableOssIndex" type="Boolean" name="Enable OSS Index" description="Call OSS Index API for CVE checks" default="false"/>
+    <AD id="ossIndexToken" type="String" name="OSS Index Token" description="API token for Sonatype OSS Index" default=""/>
+    <AD id="cacheMinutes" type="Integer" name="Cache Minutes" description="How long to cache CVE results locally" default="60"/>
+  </OCD>
+  <Designate pid="com.componentauditor.services.CveCheckerService">
+    <Object ocdref="com.componentauditor.services.CveCheckerService$Config"/>
+  </Designate>
+</metatype:MetaData>

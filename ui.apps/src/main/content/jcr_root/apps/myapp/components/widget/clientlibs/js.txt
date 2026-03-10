@@ -1,0 +1,4 @@
+#base=js
+react.min.js
+lodash.min.js
+moment.min.js

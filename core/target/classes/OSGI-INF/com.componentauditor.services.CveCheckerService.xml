@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.3.0" name="com.componentauditor.services.CveCheckerService" activate="activate" modified="activate">
+  <property name="enableNvd" type="Boolean" value="true"/>
+  <property name="enableOssIndex" type="Boolean" value="false"/>
+  <property name="ossIndexToken" type="String" value=""/>
+  <property name="cacheMinutes" type="Integer" value="60"/>
+  <service>
+    <provide interface="com.componentauditor.services.CveCheckerService"/>
+  </service>
+  <implementation class="com.componentauditor.services.CveCheckerService"/>
+</scr:component>
